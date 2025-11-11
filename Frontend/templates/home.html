@@ -1,0 +1,92 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management Sysytem</title>
+    <link rel="stylesheet" href="{%static 'css/home.css'%}">
+</head>
+<body>
+    {% include "navbar.html" %}
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Data Management System</h1>
+            <p style="font-weight:bolder;">Your Personal Hub for Smarter Organization</p>
+            <p>Store and access your personal notes, manage daily tasks with an integrated to-do list, and keep track of your financial details — including income, expenses, and savings. Designed for simplicity and efficiency, our solution helps you stay organized, productive, and in control of your information, all in one secure space.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary">Get Started</button>
+                <button class="btn btn-secondary" onclick="alert('Demo feature will load soon!')">Watch Demo</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="features-container">
+            <h2 class="section-title">Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>User Records</h3>
+                    <p>Maintain comprehensive user profiles with personal information, contact details,etc. all in one place.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Expense Management</h3>
+                    <p>Track and analyze user expenses with intuitive data handling expense tracker, and progress monitoring.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Tasks Management</h3>
+                    <p>Effortlessly manage, organize, and customize your daily tasks with a smart task management option for productivity.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📧</div>
+                    <h3 onclick="alert('Communication with various users feature coming soon!')">Communication Hub</h3>
+                    <p>Facilitate seamless communication between various peoples through integrated messaging and notifications.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure & Private</h3>
+                    <p>Your data is protected with enterprise-grade security, encrypted storage, and role-based access controls.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Access the system anywhere, anytime with our fully responsive design that works on all devices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number" data-target="5060">0</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="8096">0</div>
+                <div class="stat-label">Tasks created</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="86">0</div>
+                <div class="stat-label">Tasks completed %</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="100">0</div>
+                <div class="stat-label">Productivity Rate %</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Data Management System. All rights reserved.</p>
+            <p>Building better user experiences, ...</p>
+        </div>
+    </footer>
+    <script src="{%static 'js/home.js'%}"></script>
+</body>
+</html>
