@@ -14,7 +14,7 @@
             <h2>Optimize your tasks</h2>
             <form action="" method="POST">
                 {% csrf_token %}
-                <input type="text" id="taskInput" placeholder="Enter your task" style="margin-top: 10px;">
+                <input type="text" id="taskInput" placeholder="Enter your task" style="margin-top: 10px;" required>
                 <button id="addBtn">Add</button>
                 <ul id="taskList"></ul>
             </form>

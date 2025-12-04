@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Data Management System</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <span>DMS</span>
+            </div>
+            <div class="user-info">
+                <span>Welcome, {{ user.first_name }}!</span>
+                <a href="{% url 'logout' %}" class="btn-logout">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <ul class="menu">
+                <li class="menu-item active" data-section="overview">
+                    <span class="icon">📊</span>
+                    Overview
+                </li>
+                <li class="menu-item" data-section="finance">
+                    <span class="icon">💰</span>
+                    Finance Tracker
+                </li>
+                <li class="menu-item" data-section="todo">
+                    <span class="icon">✅</span>
+                    Task Manager
+                </li>
+                <li class="menu-item" data-section="profile">
+                    <span class="icon">👤</span>
+                    Profile
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overview" class="content-section active">
+                <h1>Dashboard Overview</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">💵</div>
+                        <div class="stat-info">
+                            <h3>Balance</h3>
+                            <p class="stat-value" id="balance-stat">₹0.00</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-info">
+                            <h3>Total Income</h3>
+                            <p class="stat-value income" id="income-stat">₹0.00</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📉</div>
+                        <div class="stat-info">
+                            <h3>Total Expense</h3>
+                            <p class="stat-value expense" id="expense-stat">₹0.00</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✓</div>
+                        <div class="stat-info">
+                            <h3>Tasks Completed</h3>
+                            <p class="stat-value" id="tasks-stat">0/0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="switchSection('finance')">
+                            <span class="icon">➕</span>
+                            Add Transaction
+                        </button>
+                        <button class="action-btn" onclick="switchSection('todo')">
+                            <span class="icon">📝</span>
+                            Add Task
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Finance Section -->
+            <section id="finance" class="content-section">
+                <h1>Finance Tracker</h1>
+                <div class="finance-summary">
+                    <div class="summary-card">
+                        <h3>Your Balance</h3>
+                        <h2 id="balance">₹0.00</h2>
+                    </div>
+                    <div class="income-expense">
+                        <div>
+                            <h4>Income</h4>
+                            <p id="money-plus" class="money plus">+₹0.00</p>
+                        </div>
+                        <div>
+                            <h4>Expense</h4>
+                            <p id="money-minus" class="money minus">-₹0.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="transaction-form">
+                    <h3>Add New Transaction</h3>
+                    <form id="transactionForm">
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <input type="text" id="description" placeholder="Enter description..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="amount">Amount</label>
+                            <input type="number" id="amount" step="0.01" placeholder="Enter amount..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="transaction-type">Type</label>
+                            <select id="transaction-type" required>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Transaction</button>
+                    </form>
+                </div>
+
+                <div class="transaction-history">
+                    <h3>Transaction History</h3>
+                    <ul id="transaction-list"></ul>
+                </div>
+            </section>
+
+            <!-- Todo Section -->
+            <section id="todo" class="content-section">
+                <h1>Task Manager</h1>
+                <div class="task-stats">
+                    <div class="task-stat">
+                        <span>Total Tasks:</span>
+                        <strong id="total-tasks">0</strong>
+                    </div>
+                    <div class="task-stat">
+                        <span>Completed:</span>
+                        <strong id="completed-tasks">0</strong>
+                    </div>
+                    <div class="task-stat">
+                        <span>Pending:</span>
+                        <strong id="pending-tasks">0</strong>
+                    </div>
+                </div>
+
+                <div class="task-form">
+                    <h3>Add New Task</h3>
+                    <form id="taskForm">
+                        <div class="form-group">
+                            <input type="text" id="task-input" placeholder="Enter your task..." required>
+                            <button type="submit" class="btn btn-primary">Add Task</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="task-list">
+                    <h3>Your Tasks</h3>
+                    <ul id="task-list"></ul>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="content-section">
+                <h1>Profile</h1>
+                <div class="profile-card">
+                    <div class="profile-info">
+                        <p><strong>Username:</strong> {{ user.username }}</p>
+                        <p><strong>Email:</strong> {{ user.email }}</p>
+                        <p><strong>Name:</strong> {{ user.first_name }} {{ user.last_name }}</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{% static 'js/dashboard.js' %}"></script>
+</body>
+</html>

@@ -26,15 +26,29 @@ h1, h2, h3, h4 {
   margin: 10px 0;
 }
 
+h1 {
+  color: #2c3e50;   
+  font-size: 2rem;
+}
+.balance {
+  text-align: center;
+  margin: 20px 0;
+}
+
 .balance h2 {
   margin-bottom: 5px;
+  font-size: 1.2rem;
+  color: #666;
 }
 #balance{
   color:darkblue;
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin: 10px 0;
 }
-input{
+/* input{
   margin-left: 70px;
-}
+} */
 .income-expense {
   display: flex;
   justify-content: space-between;
@@ -43,16 +57,20 @@ input{
   padding: 10px;
   border-radius: 10px;
 }
+/* Remove border between items */
+.income-expense div:not(:last-child) {
+    border-right: 1px solid #ddd;
+}
 
 .money {
   font-size: 20px;
 }
 
-.plus {
+.money.plus {
   color: green;
 }
 
-.minus {
+.money.minus {
   color: red;
 }
 
@@ -60,6 +78,8 @@ input{
   list-style: none;
   padding: 0;
   margin-bottom: 20px;
+  max-height: 400px;   
+  overflow-y: auto;
 }
 
 .list li {
@@ -71,15 +91,61 @@ input{
   border-right: 4px solid;
   display: flex;
   justify-content:space-between;
+  align-items: center;
   border-radius: 8px;
+  transition: all 0.3s ease;
+}
+.list li:hover {
+    transform: translateX(5px);   /* Slide right slightly */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
 
 .list li.plus {
-  border-color: green;
+  border-right-color: green;
 }
 
 .list li.minus {
-  border-color: red;
+  border-right-color: red;
+}
+/* Transaction amount styling */
+.list li span {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+.form-control {
+    margin-bottom: 15px;
+}
+
+.form-control label {
+    display: block;          
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Input fields */
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+/* Input focus state */
+input:focus,
+select:focus {
+    outline: none;           
+    border-color: #007bff;   
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+}
+
+/* Form label positioning */
+input {
+    margin-left: 0 !important;   /* Override any left margin */
 }
 
 .btn {
@@ -91,16 +157,108 @@ input{
   border-radius: 8px;
   cursor: pointer;
   font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
 }
 
 .btn:hover {
   background: #0056b3;
+  transform: translateY(-2px); /* Move up */
+  box-shadow: 0 4px 12px rgba(0,123,255,0.3);
+}
+.btn:active {
+    transform: translateY(0);    /* Press down */
 }
 
 .delete-btn {
   background: transparent;
   border: none;
-  color: black;
+  color: #dc3545;       
   cursor: pointer;
-  font-size: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+  background: #dc3545;  
+  color: white;           
+}
+
+.loading {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+
+/* Loading spinner */
+.spinner {
+    border: 3px solid #f3f3f3; 
+    border-top: 3px solid #007bff;
+    border-radius: 50%; 
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 95vw;             /* Almost full width */
+        padding: 15px;
+    }
+    
+    #balance {
+        font-size: 2rem;         /* Smaller balance */
+    }
+    
+    .money {
+        font-size: 18px;         /* Smaller amounts */
+    }
+    
+    .list li {
+        flex-direction: column;  /* Stack vertically */
+        align-items: flex-start;
+    }
+    
+    .delete-btn {
+        margin-top: 10px;
+        align-self: flex-end;    /* Align to right */
+    }
+}
+
+.list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.list::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.list::-webkit-scrollbar-thumb:hover {
+    background: #555;
 }

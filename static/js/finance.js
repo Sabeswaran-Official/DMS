@@ -35,7 +35,7 @@ function addTransaction(e) {
 
 // Generate random ID
 function generateID() {
-  return Math.floor(Math.random() * 100000000);
+  return Math.floor(Math.random() * 100000000);   // Why random? Each transaction needs unique ID for deletion
 }
 
 // Add transaction to DOM list

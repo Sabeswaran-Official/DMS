@@ -52,7 +52,9 @@ taskList.addEventListener("click",(e)=>{
         localStorage.setItem("Mytasks",JSON.stringify(tasks));
         li.remove();
 
-        [...taskList.children].forEach((li,i) => li.setAttribute("data-index",i));
+        [...taskList.children].forEach((li,i) => {
+            li.setAttribute("data-index",i)
+        });
         // ... is a spread operator  -use to converts from HTMLCollection to new array
     }
 

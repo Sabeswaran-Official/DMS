@@ -1,10 +1,10 @@
-{%load static%}
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Management Sysytem</title>
+    <title>Data Management Sysytem</title>
     <link rel="stylesheet" href="{%static 'css/home.css'%}">
 </head>
 <body>
@@ -16,7 +16,7 @@
             <p style="font-weight:bolder;">Your Personal Hub for Smarter Organization</p>
             <p>Store and access your personal notes, manage daily tasks with an integrated to-do list, and keep track of your financial details — including income, expenses, and savings. Designed for simplicity and efficiency, our solution helps you stay organized, productive, and in control of your information, all in one secure space.</p>
             <div class="cta-buttons">
-                <button class="btn btn-primary">Get Started</button>
+                <a href="{% url 'signup' %}" class="btn btn-primary">Get Started</a>
                 <button class="btn btn-secondary" onclick="alert('Demo feature will load soon!')">Watch Demo</button>
             </div>
         </div>
@@ -33,8 +33,7 @@
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">📊</div>
-                    <h3 
-                    ></h3>
+                    <h3>Finance Tracking</h3>
                     <p>Track and analyze user expenses with intuitive data handling expense tracker, and progress monitoring.</p>
                 </div>
                 <div class="feature-card">
@@ -85,7 +84,7 @@
     <footer>
         <div class="footer-content">
             <p>&copy; 2025 Data Management System. All rights reserved.</p>
-            <p>Building better user experiences, ...</p>
+            <p>Building better user experiences, one feature at a time.</p>
         </div>
     </footer>
     <script src="{%static 'js/home.js'%}"></script>
